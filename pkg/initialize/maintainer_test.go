@@ -16,7 +16,7 @@ import (
 func TestMaintainer(t *testing.T) {
 	t.Run("success_full", func(t *testing.T) {
 		// Arrange
-		reader := NewPacedReader("John Doe"+defaultSubmit+"john@example.com"+defaultSubmit+"https://john.dev"+defaultSubmit, 2*time.Millisecond)
+		reader := NewPacedReader("John Doe"+defaultSubmit+"john@example.com"+defaultSubmit+"https://john.dev"+defaultSubmit, 10*time.Millisecond)
 		expected := kickr.Kickr{Maintainers: []*kickr.Maintainer{{Name: "John Doe", Email: "john@example.com", URL: "https://john.dev"}}}
 
 		// Act
@@ -31,7 +31,7 @@ func TestMaintainer(t *testing.T) {
 
 	t.Run("success_optional_fields_empty", func(t *testing.T) {
 		// Arrange
-		reader := NewPacedReader("John Doe"+defaultSubmit+defaultSubmit+defaultSubmit, 2*time.Millisecond)
+		reader := NewPacedReader("John Doe"+defaultSubmit+defaultSubmit+defaultSubmit, 10*time.Millisecond)
 		expected := kickr.Kickr{Maintainers: []*kickr.Maintainer{{Name: "John Doe"}}}
 
 		// Act

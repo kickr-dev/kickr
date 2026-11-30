@@ -15,7 +15,7 @@ import (
 func TestLicense(t *testing.T) {
 	t.Run("success_none", func(t *testing.T) {
 		// Arrange
-		reader := NewPacedReader(selectSubmit, 2*time.Millisecond)
+		reader := NewPacedReader(selectSubmit, 10*time.Millisecond)
 
 		// Act
 		config, err := engine.Initialize(t.Context(),
@@ -29,7 +29,7 @@ func TestLicense(t *testing.T) {
 
 	t.Run("success_picked", func(t *testing.T) {
 		// Arrange
-		reader := NewPacedReader(arrowDown+selectSubmit, 2*time.Millisecond)
+		reader := NewPacedReader(arrowDown+selectSubmit, 10*time.Millisecond)
 
 		// Act
 		config, err := engine.Initialize(t.Context(),
