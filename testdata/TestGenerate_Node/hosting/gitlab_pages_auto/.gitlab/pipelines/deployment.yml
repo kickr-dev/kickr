@@ -13,9 +13,6 @@ include: []
   variables:
     GIT_STRATEGY: none
     PAGES_PROJECT_DIR: .
-  rules:
-    - if: $CI_COMMIT_REF_NAME != $CI_DEFAULT_BRANCH
-      when: never
   pages:
     publish: $PAGES_PROJECT_DIR/$BUILD_DIR
   artifacts:
@@ -28,3 +25,7 @@ pages:
   extends: .pages
   dependencies:
     - node-build
+  rules:
+    - if: $CI_COMMIT_REF_NAME != $CI_DEFAULT_BRANCH
+      when: never
+    - when: on_success

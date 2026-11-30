@@ -9,7 +9,7 @@ hugo-build:
     entrypoint: [""]
   stage: build
   needs:
-    - semantic-release-info
+    - version
   variables:
     GIT_DEPTH: "0" # fetch all history for .GitInfo and .Lastmod
     GIT_SUBMODULE_STRATEGY: recursive # fetch Hugo themes

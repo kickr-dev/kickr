@@ -66,7 +66,7 @@ netlify-deploy-review{{ if $netlify_multiple_modules }}-{{ .Slug }}{{ end }}:
 {{- if hasKey .Languages "hugo" }}
     - {{ if not $hugo_multiple_modules }}hugo-build{{ else }}"hugo-build: [{{ .Dir }}]"{{ end }}
 {{- end }}
-    - semantic-release-info
+    - version
   rules:
     - if: '$NETLIFY_REVIEW_ENABLED == "false"'
       when: never
@@ -103,7 +103,7 @@ netlify-deploy-production{{ if $netlify_multiple_modules }}-{{ .Slug }}{{ end }}
 {{- if hasKey .Languages "hugo" }}
     - {{ if not $hugo_multiple_modules }}hugo-build{{ else }}"hugo-build: [{{ .Dir }}]"{{ end }}
 {{- end }}
-    - semantic-release-info
+    - version
   rules:
     - if: '$CI_COMMIT_REF_NAME !~ $PROD_REF'
       when: never
@@ -128,9 +128,6 @@ netlify-deploy-production{{ if $netlify_multiple_modules }}-{{ .Slug }}{{ end }}
   variables:
     GIT_STRATEGY: none
     PAGES_PROJECT_DIR: .
-  rules:
-    - if: $CI_COMMIT_REF_NAME != $CI_DEFAULT_BRANCH
-      when: never
   pages:
     publish: $PAGES_PROJECT_DIR/$BUILD_DIR
   artifacts:
@@ -160,8 +157,9 @@ pages{{ if $pages_multiple_modules }}-{{ .Slug }}{{ end }}:
 {{- if hasKey .Languages "hugo" }}
     - {{ if not $hugo_multiple_modules }}hugo-build{{ else }}"hugo-build: [{{ .Dir }}]"{{ end }}
 {{- end }}
-{{- if not .Config.Deployment.Auto }}
-  when: manual
-{{- end }}
+  rules:
+    - if: $CI_COMMIT_REF_NAME != $CI_DEFAULT_BRANCH
+      when: never
+    - when: {{ .Config.Deployment.Auto | ternary "on_success" "manual" }}
 {{- end }}
 {{- end }}

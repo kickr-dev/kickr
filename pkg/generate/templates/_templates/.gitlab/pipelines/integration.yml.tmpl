@@ -36,7 +36,7 @@ include:{{ if not $has_include }} []{{ end }}
   - remote: https://gitlab.com/to-be-continuous/bash/-/raw/25e0ab61ffadef08b7cda4032afbaa859aebc280/templates/gitlab-ci-bash.yml # 3.10.0
     inputs:
       bats-enabled: false
-      shellcheck-files: "**/*.*sh"
+      shellcheck-files: "**/*.*sh **/bin/*"
 {{- end }}
 
 {{- if gt (len $go_modules) 0 }}
@@ -95,7 +95,7 @@ pre-commit:
 {{- if has "gitflow-branches" .Config.PreCommit }}
     GIT_STRATEGY: clone
   before_script:
-    # see https://gitlab.com/to-be-continuous/pre-commit/-/blob/main/templates/gitlab-ci-pre-commit.yml?ref_type=heads#L430
+    # see https://gitlab.com/to-be-continuous/pre-commit/-/blob/main/templates/gitlab-ci-pre-commit.yml?ref_type=heads#L166
     - !reference [.pre-commit-scripts]
     - install_ca_certs "${CUSTOM_CA_CERTS:-$DEFAULT_CA_CERTS}"
     - apk add git
@@ -117,7 +117,7 @@ go-build:
     name: $GO_GORELEASER_IMAGE
     entrypoint: [""]
   needs:
-    - semantic-release-info
+    - version
   rules:
     # https://gitlab.com/to-be-continuous/golang/-/blob/master/templates/gitlab-ci-golang.yml?ref_type=heads#L670
     - if: '$GO_TEST_IMAGE == ""'
@@ -138,6 +138,10 @@ go-build:
 
 go-build-test:
   needs: []
+  rules:
+    - if: '$GO_TEST_IMAGE != ""'
+      when: never
+    - !reference [.test-policy, rules]
 {{- end }}
 
 go-ci-lint:
@@ -175,7 +179,7 @@ node-audit:
 
 node-build:
   needs:
-    - semantic-release-info
+    - version
 {{- end }}
 
 node-lint:
@@ -194,7 +198,7 @@ hugo-build:
     entrypoint: [""]
   stage: build
   needs:
-    - semantic-release-info
+    - version
   variables:
     GIT_DEPTH: "0" # fetch all history for .GitInfo and .Lastmod
     GIT_SUBMODULE_STRATEGY: recursive # fetch Hugo themes

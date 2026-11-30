@@ -23,28 +23,13 @@ include:
         --label 'org.opencontainers.image.url=$CI_PROJECT_URL'
         --label 'org.opencontainers.image.vendor=$CI_PROJECT_ROOT_NAMESPACE'
         --label 'org.opencontainers.image.version=$APP_VERSION'
-      build-tool: buildah
+      build-tool: kaniko
       healthcheck-disabled: true # https://docs.docker.com/reference/dockerfile/#healthcheck
       prod-publish-strategy: manual
       release-extra-tags: latest \\g<major> \\g<major>.\\g<minor>
       release-extra-tags-pattern: ^v?(?P<major>[0-9]+)\.(?P<minor>[0-9]+)\.(?P<patch>[0-9]+)$
       semrel-release-disabled: true # avoid too much dependency on semantic-release
       trivy-args: --ignore-unfixed --exit-code 1 --exit-on-eol 1
-
-.kickr-workflow-rules:
-  # skip deployments on merge trains so destroy jobs from branch or merge request pipelines can run
-  merge-train:
-    - if: '$CI_MERGE_REQUEST_EVENT_TYPE == "merge_train"'
-      variables:
-        NETLIFY_REVIEW_ENABLED: "false"
-  default:
-    - !reference [.kickr-workflow-rules, merge-train]
-
-workflow:
-  rules:
-    - !reference [.tbc-workflow-rules, default]
-    - !reference [.kickr-workflow-rules, default]
-    - when: always
 
 .artifacthub:
   stage: publish
@@ -106,7 +91,7 @@ netlify-deploy-review:
     url: $ENVIRONMENT_URL
   dependencies:
     - hugo-build
-    - semantic-release-info
+    - version
   rules:
     - if: '$NETLIFY_REVIEW_ENABLED == "false"'
       when: never
@@ -135,7 +120,7 @@ netlify-deploy-production:
     url: $ENVIRONMENT_URL
   dependencies:
     - hugo-build
-    - semantic-release-info
+    - version
   rules:
     - if: '$CI_COMMIT_REF_NAME !~ $PROD_REF'
       when: never
@@ -148,7 +133,7 @@ docker-hadolint:
   needs: []
 
 .docker-publish:
-  # see https://gitlab.com/to-be-continuous/docker/-/blob/main/templates/gitlab-ci-docker.yml?ref_type=heads#L1518
+  # see https://gitlab.com/to-be-continuous/docker/-/blob/main/templates/gitlab-ci-docker.yml?ref_type=heads#L1487
   rules:
     - if: '$DOCKER_PUBLISH_ON == "tag" && $CI_COMMIT_TAG !~ $RELEASE_REF'
       when: never

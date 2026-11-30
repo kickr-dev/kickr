@@ -22,33 +22,13 @@ include:
       staging-enabled: false
       publish-method: disabled
 
-.kickr-workflow-rules:
-  # skip deployments on merge trains so destroy jobs from branch or merge request pipelines can run
-  merge-train:
-    - if: '$CI_MERGE_REQUEST_EVENT_TYPE == "merge_train"'
-      variables:
-        HELM_REVIEW_ENABLED: "false"
-  default:
-    - !reference [.kickr-workflow-rules, merge-train]
-
-workflow:
-  rules:
-    - !reference [.tbc-workflow-rules, default]
-    - !reference [.kickr-workflow-rules, default]
-    - when: always
-
 helm-lint:
   needs: []
   rules:
-    - if: '$CI_COMMIT_TAG'
-      when: never
-    # see https://gitlab.com/to-be-continuous/helm/-/blob/main/templates/gitlab-ci-helm.yml?ref_type=heads#L1303
+    # see https://gitlab.com/to-be-continuous/helm/-/blob/main/templates/gitlab-ci-helm.yml?ref_type=heads#L1299
     - if: '$HELM_LINT_DISABLED == "true"'
       when: never
-    - exists:
-        - "$HELM_CHART_DIR/Chart.yaml"
-        # workaround https://gitlab.com/gitlab-org/gitlab/-/issues/451764
-        - "Chart.yaml"
+    - !reference [.test-policy, rules]
 
 helm-package:
   before_script:

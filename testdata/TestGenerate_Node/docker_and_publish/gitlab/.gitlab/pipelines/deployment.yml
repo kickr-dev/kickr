@@ -23,7 +23,7 @@ include:
         --label 'org.opencontainers.image.url=$CI_PROJECT_URL'
         --label 'org.opencontainers.image.vendor=$CI_PROJECT_ROOT_NAMESPACE'
         --label 'org.opencontainers.image.version=$APP_VERSION'
-      build-tool: buildah
+      build-tool: kaniko
       healthcheck-disabled: true # https://docs.docker.com/reference/dockerfile/#healthcheck
       prod-publish-strategy: manual
       release-extra-tags: latest \\g<major> \\g<major>.\\g<minor>
@@ -47,8 +47,16 @@ include:
 docker-hadolint:
   needs: []
 
+docker-kaniko-build:
+  rules:
+    # tag pipelines only publish the snapshot image built by the branch pipeline, whose version is the release one
+    - if: $CI_COMMIT_TAG
+      when: never
+    # see https://gitlab.com/to-be-continuous/docker/-/blob/main/templates/gitlab-ci-docker.yml?ref_type=heads#L1149
+    - if: '$DOCKER_BUILD_TOOL == "kaniko" || ($DOCKER_BUILD_TOOL == "default" && $TBC_DEFAULT_DOCKER_BUILD_TOOL == "kaniko")'
+
 .docker-publish:
-  # see https://gitlab.com/to-be-continuous/docker/-/blob/main/templates/gitlab-ci-docker.yml?ref_type=heads#L1518
+  # see https://gitlab.com/to-be-continuous/docker/-/blob/main/templates/gitlab-ci-docker.yml?ref_type=heads#L1487
   rules:
     - if: '$DOCKER_PUBLISH_ON == "tag" && $CI_COMMIT_TAG !~ $RELEASE_REF'
       when: never

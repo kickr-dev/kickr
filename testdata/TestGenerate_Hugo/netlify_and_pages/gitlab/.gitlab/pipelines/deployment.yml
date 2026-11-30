@@ -3,21 +3,6 @@
 ---
 include: []
 
-.kickr-workflow-rules:
-  # skip deployments on merge trains so destroy jobs from branch or merge request pipelines can run
-  merge-train:
-    - if: '$CI_MERGE_REQUEST_EVENT_TYPE == "merge_train"'
-      variables:
-        NETLIFY_REVIEW_ENABLED: "false"
-  default:
-    - !reference [.kickr-workflow-rules, merge-train]
-
-workflow:
-  rules:
-    - !reference [.tbc-workflow-rules, default]
-    - !reference [.kickr-workflow-rules, default]
-    - when: always
-
 .netlify-deploy:
   image: $NETLIFY_IMAGE
   stage: deploy
@@ -65,7 +50,7 @@ netlify-deploy-review:
     url: $ENVIRONMENT_URL
   dependencies:
     - "hugo-build: [website]"
-    - semantic-release-info
+    - version
   rules:
     - if: '$NETLIFY_REVIEW_ENABLED == "false"'
       when: never
@@ -94,7 +79,7 @@ netlify-deploy-production:
     url: $ENVIRONMENT_URL
   dependencies:
     - "hugo-build: [website]"
-    - semantic-release-info
+    - version
   rules:
     - if: '$CI_COMMIT_REF_NAME !~ $PROD_REF'
       when: never
@@ -113,9 +98,6 @@ netlify-deploy-production:
   variables:
     GIT_STRATEGY: none
     PAGES_PROJECT_DIR: .
-  rules:
-    - if: $CI_COMMIT_REF_NAME != $CI_DEFAULT_BRANCH
-      when: never
   pages:
     publish: $PAGES_PROJECT_DIR/$BUILD_DIR
   artifacts:
@@ -130,4 +112,7 @@ pages:
     PAGES_PROJECT_DIR: docs
   dependencies:
     - "hugo-build: [docs]"
-  when: manual
+  rules:
+    - if: $CI_COMMIT_REF_NAME != $CI_DEFAULT_BRANCH
+      when: never
+    - when: manual

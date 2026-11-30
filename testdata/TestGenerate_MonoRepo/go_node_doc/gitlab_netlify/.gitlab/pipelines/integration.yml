@@ -30,7 +30,7 @@ go-build:
     name: $GO_GORELEASER_IMAGE
     entrypoint: [""]
   needs:
-    - semantic-release-info
+    - version
   rules:
     # https://gitlab.com/to-be-continuous/golang/-/blob/master/templates/gitlab-ci-golang.yml?ref_type=heads#L670
     - if: '$GO_TEST_IMAGE == ""'
@@ -62,7 +62,7 @@ node-audit:
 
 node-build:
   needs:
-    - semantic-release-info
+    - version
 
 node-lint:
   needs: []

@@ -21,7 +21,7 @@ node-audit:
 
 node-build:
   needs:
-    - semantic-release-info
+    - version
 
 node-lint:
   needs: []

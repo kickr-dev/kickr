@@ -18,7 +18,7 @@ go-build:
     name: $GO_GORELEASER_IMAGE
     entrypoint: [""]
   needs:
-    - semantic-release-info
+    - version
   rules:
     # https://gitlab.com/to-be-continuous/golang/-/blob/master/templates/gitlab-ci-golang.yml?ref_type=heads#L670
     - if: '$GO_TEST_IMAGE == ""'
@@ -50,7 +50,7 @@ hugo-build:
     entrypoint: [""]
   stage: build
   needs:
-    - semantic-release-info
+    - version
   variables:
     GIT_DEPTH: "0" # fetch all history for .GitInfo and .Lastmod
     GIT_SUBMODULE_STRATEGY: recursive # fetch Hugo themes

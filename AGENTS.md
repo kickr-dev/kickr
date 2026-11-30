@@ -21,6 +21,9 @@ That layout is **output**, so change its template instead.
 - A file the user also edits (*e.g.* `README.md`) uses `engine.GlobsWithPart` and `Sections` with `BEGIN_KICKR_<NAME>` and `END_KICKR_<NAME>` markers.
 - Filter a module list once into a local var, and reuse it for both the guard and the loop.
 - Keep each CI concern in its own pipeline template (`semantic-release.yml.tmpl`, `integration.yml.tmpl`, `deployment.yml.tmpl`), its overrides included.
+- Include every pipeline file on every ref (schedules aside), since **GitLab** validates `needs`, `dependencies` and `!reference` across files before job rules apply.
+- Reference a job of another pipeline file only from a file never included without it (*e.g.* `integration.yml` needing `version`, schedules dropping only the former).
+- Put the `workflow:` and the TBC rule policies kickr overrides (*e.g.* `.test-policy`, `.delivery-policy`) in `variables.yml.tmpl`, merged after every template's copy.
 - Configure or disable a to-be-continuous component job through its `inputs:`.
 - Omit a disabled hand-written job entirely, which overrides the [**GitLab CI**](https://docs.gitlab.com/ci/) rule file's `when: never` here.
 
