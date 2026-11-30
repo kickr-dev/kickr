@@ -16,7 +16,7 @@ github:
         - github
 
     # Restricts `uses:` sources to org-scoped wildcards (`owner/*`).
-    # Owner matching is case-sensitive, so mixed-case orgs are listed in both forms.
+    # Owner and repository match without regard to case.
     githubActionMustComeFromAuthorizedSources:
       enabled: true
       trustGithubOfficialActions: true # actions/* and github/*
@@ -24,7 +24,6 @@ github:
       minimumStars: 20000 # popular-by-adoption floor (requires API access)
       trustedGithubActions:
         - 1password/*
-        - 1Password/*
         - adobe/*
         - anchore/*
         - android-actions/*
@@ -33,14 +32,12 @@ github:
         - anthropics/*
         - apache/*
         - apple-actions/*
-        - apple-Actions/*
         - aquasecurity/*
         - arduino/*
         - astral-sh/*
         - atlassian/*
         - aws-actions/*
         - azure/*
-        - Azure/*
         - bazel-contrib/*
         - biomejs/*
         - bridgecrewio/*
@@ -54,10 +51,8 @@ github:
         - changesets/*
         - checkmarx-ts/*
         - checkmarx/*
-        - Checkmarx/*
         - chromaui/*
         - circleci-public/*
-        - CircleCI-Public/*
         - cloudflare/*
         - codecov/*
         - conda-incubator/*
@@ -67,19 +62,16 @@ github:
         - dagger/*
         - dart-lang/*
         - datadog/*
-        - DataDog/*
         - denoland/*
         - dependabot/*
         - depot/*
         - determinatesystems/*
-        - DeterminateSystems/*
         - devcontainers/*
         - digicert/*
         - digitalocean/*
         - docker/*
         - earthly/*
         - embarkstudios/*
-        - EmbarkStudios/*
         - emscripten-core/*
         - erlef/*
         - expo/*
@@ -90,7 +82,6 @@ github:
         - getplumber/*
         - getsentry/*
         - gitguardian/*
-        - GitGuardian/*
         - gitleaks/*
         - gittools/*
         - gleam-lang/*
@@ -109,13 +100,11 @@ github:
         - haskell-actions/*
         - helm/*
         - homebrew/*
-        - Homebrew/*
         - honeycombio/*
         - ibm/*
         - in-toto/*
         - jdx/*
         - jetbrains/*
-        - JetBrains/*
         - jfrog/*
         - julia-actions/*
         - kubernetes-sigs/*
@@ -129,7 +118,6 @@ github:
         - newrelic/*
         - nix-community/*
         - nuget/*
-        - NuGet/*
         - nwtgck/*
         - ocaml/*
         - octokit/*
@@ -147,11 +135,9 @@ github:
         - prefix-dev/*
         - pulumi/*
         - pyo3/*
-        - PyO3/*
         - pypa/*
         - qltysh/*
         - qualys/*
-        - Qualys/*
         - r-lib/*
         - redhat-actions/*
         - release-drafter/*
@@ -165,14 +151,12 @@ github:
         - scientific-python/*
         - semgrep/*
         - shopify/*
-        - Shopify/*
         - signpath/*
         - sigstore/*
         - slackapi/*
         - slsa-framework/*
         - snyk/*
         - sonarsource/*
-        - SonarSource/*
         - sonatype-nexus-community/*
         - sonatype/*
         - stefanzweifel/*
@@ -185,7 +169,6 @@ github:
         - trufflesecurity/*
         - veracode/*
         - virtuslab/*
-        - VirtusLab/*
         - voidzero-dev/*
         - zaproxy/*
         - zizmorcore/*
@@ -295,6 +278,15 @@ github:
         - dev
       allowForcePush: false
       codeOwnerApprovalRequired: true
+
+    # Flags tags not covered by active rulesets restricting updates, deletions and creations.
+    # Checked once the repository has a tag or a workflow runs on tags.
+    # Needs only "Metadata: read", which every GITHUB_TOKEN has.
+    tagMustBeProtected:
+      enabled: true
+      # Empty requires rulesets on All tags (~ALL) covering every tag.
+      namePatterns: []
+      requireCreationRestricted: true
 
     # Requires workflows to reference the given actions or reusable workflows, checks nothing when empty.
     # Use one of:
