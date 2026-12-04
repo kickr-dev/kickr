@@ -16,14 +16,14 @@ variables:
   #
   ####################################
 
-  SEMREL_IMAGE: docker.io/library/node:26.13.1-alpine3.23@sha256:39d8c143e60e99ae98f014bebea1e72fc96d3c9bdf9504bc3a27af5c05bfa39f
-  KICKR_IMAGE: ghcr.io/jdx/mise:2026.11.14@sha256:7178a0bc7eb30d5090f81237fc0a7830f57e52126b9d8df656e24547437a1e53
+  SEMREL_IMAGE: docker.io/library/node:26.14.0-alpine3.23@sha256:b8c56f4bf34a261b6f580d6b0bc56cee3bd0271208a8457935d47d5778b411cc
+  KICKR_IMAGE: ghcr.io/jdx/mise:2026.12.2@sha256:a10cf4151d6a109c4a13279bc05b5008c0b507966bd15c8997ce37bf96649d79
   PRE_COMMIT_IMAGE: docker.io/library/python:3.15.2-alpine3.23@sha256:32f06114a111c2467804d06194c5584f16804a78cfaf427fb1fcbb0b3391d0f1
 
   GO_CI_LINT_IMAGE: docker.io/golangci/golangci-lint:v2.15.0-alpine@sha256:2ba875b990f1d8501ad4ec19be1ea0701e316ec3a4b764f7b129f62f01318bbf
   GO_IMAGE: docker.io/library/golang:1.27.4-trixie@sha256:0265811751813d84b20ece57dc7af6c2f9832595c5e8dc3d138f05aca9f9bf28
-  GO_SEMGREP_IMAGE: docker.io/semgrep/semgrep:1.186.0@sha256:6e1b04340e60e910fbb4ddbf3c857ab0918f064417ad5ac530014ccb3cf8c8f1
-  GO_GORELEASER_IMAGE: ghcr.io/goreleaser/goreleaser:v2.20.3@sha256:3019e0e61c99808e42ce60c9cf77f7882685ffd2bd09d18ef6da8f9c9810e71c
+  GO_SEMGREP_IMAGE: docker.io/semgrep/semgrep:1.187.0@sha256:0c8dfa7aa1ca8c50233ec9110e8cd88d139dedd603d56507493f74c6f4b3e062
+  GO_GORELEASER_IMAGE: ghcr.io/goreleaser/goreleaser:v2.20.4@sha256:fe48bfa2b4057fc83160c3dc27257570072f3816ae8cb63c7cc2f8ec5810ed17
 
 .test-policy:
   # see https://gitlab.com/to-be-continuous/golang/-/blob/main/templates/gitlab-ci-golang.yml?ref_type=heads#L196

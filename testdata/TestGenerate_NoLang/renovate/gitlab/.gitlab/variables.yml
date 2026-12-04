@@ -16,8 +16,8 @@ variables:
   #
   ####################################
 
-  SEMREL_IMAGE: docker.io/library/node:26.13.1-alpine3.23@sha256:39d8c143e60e99ae98f014bebea1e72fc96d3c9bdf9504bc3a27af5c05bfa39f
-  RENOVATE_IMAGE: docker.io/renovate/renovate:45.1.1@sha256:37bbe1af56aa094e6fa5c3b22c5ea28338e99bb99c4729b16aa1f4e8027286dc
+  SEMREL_IMAGE: docker.io/library/node:26.14.0-alpine3.23@sha256:b8c56f4bf34a261b6f580d6b0bc56cee3bd0271208a8457935d47d5778b411cc
+  RENOVATE_IMAGE: docker.io/renovate/renovate:45.14.1@sha256:31c4c39e707401b3ae8ac0e895040f551bb986c142221de2c472f891a95ce7a7
 
 .test-policy:
   # see https://gitlab.com/to-be-continuous/golang/-/blob/main/templates/gitlab-ci-golang.yml?ref_type=heads#L196

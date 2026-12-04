@@ -34,7 +34,7 @@ include:{{ if not $has_include }} []{{ end }}
 
   # Docker template
   # https://gitlab.com/to-be-continuous/docker
-  - remote: https://gitlab.com/to-be-continuous/docker/-/raw/a22fa5a69924543d6235fe452b2a018e0b8fc6cf/templates/gitlab-ci-docker.yml # 8.5.3
+  - remote: https://gitlab.com/to-be-continuous/docker/-/raw/93c3d5bd9d20e4f5fad1f7ce0beba193a5c35b58/templates/gitlab-ci-docker.yml # 8.5.4
     inputs:
       build-args: |
         --build-arg GIT_REF_NAME=$CI_COMMIT_REF_NAME
