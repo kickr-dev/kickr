@@ -10,7 +10,7 @@ ARG BASE_IMAGE=nginx:1.31.10-alpine3.24@sha256:7fc0fb4af7bf006aeb31aea8806997606
 {{- if $specifics.ContainerImage }}
 FROM {{ $specifics.ContainerImage }} AS build
 {{- else }}
-FROM ghcr.io/gohugoio/hugo:v0.170.1@sha256:4cc9f383086c0fba180efcf7132cf2f025969c462fedf5fcd2bf921915416797 AS build
+FROM ghcr.io/gohugoio/hugo:v0.171.0@sha256:e9236ddd7ab95f459dc967b81cfb4959ce95a96fd1752eed7ed47d13ce27e468 AS build
 {{- end }}
 
 WORKDIR /app
