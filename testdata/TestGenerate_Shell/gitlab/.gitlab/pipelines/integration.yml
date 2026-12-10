@@ -16,5 +16,9 @@ include:
       bats-enabled: false
       shellcheck-files: "**/*.*sh **/bin/*"
 
+pre-commit:
+  variables:
+    GIT_DEPTH: "0"
+
 bash-shellcheck:
   needs: []

@@ -30,6 +30,10 @@ include:
         -Dsonar.links.issue=$CI_PROJECT_URL/-/work_items
       quality-gate-enabled: true
 
+pre-commit:
+  variables:
+    GIT_DEPTH: "0"
+
 go-build:
   rules: [when: never]
 

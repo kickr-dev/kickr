@@ -37,7 +37,7 @@ hugo-build:
   needs:
     - version
   variables:
-    GIT_DEPTH: "0" # fetch all history for .GitInfo and .Lastmod
+    GIT_DEPTH: "0"
     GIT_SUBMODULE_STRATEGY: recursive # fetch Hugo themes
   parallel:
     matrix:

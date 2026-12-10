@@ -85,13 +85,11 @@ include:{{ if not $has_include }} []{{ end }}
       quality-gate-enabled: true
 {{- end }}
 
-{{- if and $precommit (or (has "conventional-commits" .Config.PreCommit) (has "gitflow-branches" .Config.PreCommit)) }}
+{{- if $precommit }}
 
 pre-commit:
   variables:
-{{- if has "conventional-commits" .Config.PreCommit }}
     GIT_DEPTH: "0"
-{{- end }}
 {{- if has "gitflow-branches" .Config.PreCommit }}
     GIT_STRATEGY: clone
   before_script:
@@ -200,7 +198,7 @@ hugo-build:
   needs:
     - version
   variables:
-    GIT_DEPTH: "0" # fetch all history for .GitInfo and .Lastmod
+    GIT_DEPTH: "0"
     GIT_SUBMODULE_STRATEGY: recursive # fetch Hugo themes
 {{- if eq (len $hugo_buildable_modules) 1 }}
 {{- with (get $firstnode.Languages "hugo").ContainerImage }}

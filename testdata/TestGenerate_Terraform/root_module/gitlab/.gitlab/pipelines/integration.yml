@@ -8,3 +8,7 @@ include:
   - remote: https://gitlab.com/to-be-continuous/pre-commit/-/raw/50e22ece81358c673c8d33b79185d5563bdc1d39/templates/gitlab-ci-pre-commit.yml # 1.8.0
     inputs:
       pre-commit-file: .pre-commit-config.yaml
+
+pre-commit:
+  variables:
+    GIT_DEPTH: "0"
