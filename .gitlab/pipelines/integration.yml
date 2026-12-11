@@ -19,6 +19,10 @@ include:
       test-flags: -v -coverpkg=./... -covermode=count -timeout=30s
       test-image: $GO_IMAGE
 
+pre-commit:
+  variables:
+    GIT_DEPTH: "0"
+
 go-build:
   image:
     name: $GO_GORELEASER_IMAGE
