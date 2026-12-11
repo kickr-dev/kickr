@@ -49,7 +49,7 @@ repos:
 {{- if and (not .Config.GitHub) (not .Config.GitLab) $shell }}
   - repo: https://github.com/koalaman/shellcheck-precommit
     # renovate: datasource=github-tags packageName=koalaman/shellcheck-precommit depName=shellcheck-precommit
-    rev: v0.11.0
+    rev: v0.12.0
     hooks:
       # see https://www.shellcheck.net/wiki/SC1071
       - id: shellcheck
@@ -91,7 +91,7 @@ repos:
 {{- if eq $teraform_cmd "terraform" }}
   - repo: https://github.com/antonbabenko/pre-commit-terraform
     # renovate: datasource=github-tags packageName=antonbabenko/pre-commit-terraform depName=pre-commit-terraform
-    rev: v1.109.5
+    rev: v1.109.6
     hooks:
       - id: {{ $teraform_cmd }}_fmt
       - id: {{ $teraform_cmd }}_validate
