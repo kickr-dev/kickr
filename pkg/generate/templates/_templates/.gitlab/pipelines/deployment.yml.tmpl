@@ -77,7 +77,7 @@ include:{{ if not $has_include }} []{{ end }}
 
   # Helm template
   # https://gitlab.com/to-be-continuous/helm
-  - remote: https://gitlab.com/to-be-continuous/helm/-/raw/bd63a46fbb6fe8a45cf6ec445ee05ebbcd813678/templates/gitlab-ci-helm.yml # 9.7.4
+  - remote: https://gitlab.com/to-be-continuous/helm/-/raw/65dc15a6cdcd8e245db27feb4f70c71d2c6b04a6/templates/gitlab-ci-helm.yml # 9.7.7
     inputs:
       chart-dir: chart
       package-args: package{{ if not .Config.IsHelmLibrary }} --app-version "$APP_VERSION"{{ end }} --dependency-update
@@ -122,7 +122,7 @@ include:{{ if not $has_include }} []{{ end }}
 
   # Terraform template
   # https://gitlab.com/to-be-continuous/terraform
-  - remote: https://gitlab.com/to-be-continuous/terraform/-/raw/7c5566a350c9585cf82973b63dd784c9210c2a24/templates/gitlab-ci-terraform.yml # 9.5.3
+  - remote: https://gitlab.com/to-be-continuous/terraform/-/raw/fb3dbc224134ec5b8b9b752d82959cc9e7825a18/templates/gitlab-ci-terraform.yml # 9.5.4
     inputs:
 {{- if gt (len $terraform_publish_modules) 0 }}
       docs-enabled: true
@@ -371,7 +371,7 @@ tf-deploy{{ with .Slug }}-{{ . }}{{ end }}:
     include:
       # Terraform template
       # https://gitlab.com/to-be-continuous/terraform
-      - remote: https://gitlab.com/to-be-continuous/terraform/-/raw/7c5566a350c9585cf82973b63dd784c9210c2a24/templates/gitlab-ci-terraform.yml # 9.5.3
+      - remote: https://gitlab.com/to-be-continuous/terraform/-/raw/fb3dbc224134ec5b8b9b752d82959cc9e7825a18/templates/gitlab-ci-terraform.yml # 9.5.4
         inputs:
           environment-namespace: {{ ne .Slug "" | ternary (print "/" .Slug) ("" | quote) }}
           gitlab-backend-disabled: {{ ne $specifics.StateBackend "http" }}

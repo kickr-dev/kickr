@@ -5,7 +5,7 @@ include:
 
   # Terraform template
   # https://gitlab.com/to-be-continuous/terraform
-  - remote: https://gitlab.com/to-be-continuous/terraform/-/raw/7c5566a350c9585cf82973b63dd784c9210c2a24/templates/gitlab-ci-terraform.yml # 9.5.3
+  - remote: https://gitlab.com/to-be-continuous/terraform/-/raw/fb3dbc224134ec5b8b9b752d82959cc9e7825a18/templates/gitlab-ci-terraform.yml # 9.5.4
     inputs:
       fmt-enabled: true
       gitlab-backend-disabled: true
@@ -31,7 +31,7 @@ tf-deploy-modules-one:
     include:
       # Terraform template
       # https://gitlab.com/to-be-continuous/terraform
-      - remote: https://gitlab.com/to-be-continuous/terraform/-/raw/7c5566a350c9585cf82973b63dd784c9210c2a24/templates/gitlab-ci-terraform.yml # 9.5.3
+      - remote: https://gitlab.com/to-be-continuous/terraform/-/raw/fb3dbc224134ec5b8b9b752d82959cc9e7825a18/templates/gitlab-ci-terraform.yml # 9.5.4
         inputs:
           environment-namespace: /modules-one
           gitlab-backend-disabled: false
@@ -62,7 +62,7 @@ tf-deploy-modules-two:
     include:
       # Terraform template
       # https://gitlab.com/to-be-continuous/terraform
-      - remote: https://gitlab.com/to-be-continuous/terraform/-/raw/7c5566a350c9585cf82973b63dd784c9210c2a24/templates/gitlab-ci-terraform.yml # 9.5.3
+      - remote: https://gitlab.com/to-be-continuous/terraform/-/raw/fb3dbc224134ec5b8b9b752d82959cc9e7825a18/templates/gitlab-ci-terraform.yml # 9.5.4
         inputs:
           environment-namespace: /modules-two
           gitlab-backend-disabled: false

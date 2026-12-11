@@ -19,14 +19,14 @@ variables:
   ####################################
 
   SEMREL_IMAGE: docker.io/library/node:26.14.0-alpine3.23@sha256:b8c56f4bf34a261b6f580d6b0bc56cee3bd0271208a8457935d47d5778b411cc
-  TF_IMAGE: docker.io/hashicorp/terraform:1.17.2@sha256:6e9c1e647c31a960dc9b59e13272f9111d90010c10b717f77ffb324767660475
+  TF_IMAGE: docker.io/hashicorp/terraform:1.17.3@sha256:6d6999dfef9c3b8c2e2b34bd13cd8c5f856b17565933d505c62add4893891a0f
   TF_CHECKOV_IMAGE: docker.io/bridgecrew/checkov:3.4.14@sha256:3f1d4443b31f76a125764803a786f1370a0fe84627d531e8890b7b5d35f73511
   TF_DOCS_IMAGE: quay.io/terraform-docs/terraform-docs:0.25.1-amd64@sha256:35280b6f69ceffa2db2ae04a35fb7e29990c6f163a46a9cae3276f9e5690b927
-  TF_INFRACOST_IMAGE: docker.io/infracost/infracost:0.10.51@sha256:87b8567f108f37dd54b9f60de95f92b42f5b584e4c50584f4ae7193daf4476dd
+  TF_INFRACOST_IMAGE: docker.io/infracost/infracost:0.10.54@sha256:710e978b4ae688660d3326d6a68c04d97448bac154419a9fe88a74df02da2e61
   TF_PUBLISH_IMAGE: docker.io/curlimages/curl:8.23.0@sha256:3fb7e13e5d179a845c97d78204f3f1064d1907037f26a3ebf91710571151fd93
   TF_TFLINT_IMAGE: ghcr.io/terraform-linters/tflint:v0.66.0@sha256:65b9944a9274c4989492c1d79998c2801664bf8a55fddb4bd3a9e6d73a006ddc
   TF_TFSEC_IMAGE: docker.io/aquasec/tfsec-ci:v1.28.14@sha256:9c7edeef0f4ba5b96cb7456d35196cc7c36b70d0af72117d413fad39b85e5ba3
-  TF_TRIVY_IMAGE: docker.io/aquasec/trivy:0.76.2@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb
+  TF_TRIVY_IMAGE: docker.io/aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
 
 .kickr-workflow-rules:
   # skip deployments on merge trains so destroy jobs from branch or merge request pipelines can run

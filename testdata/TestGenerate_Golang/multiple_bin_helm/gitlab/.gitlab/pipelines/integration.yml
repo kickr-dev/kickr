@@ -5,7 +5,7 @@ include:
 
   # pre-commit template
   # https://gitlab.com/to-be-continuous/pre-commit
-  - remote: https://gitlab.com/to-be-continuous/pre-commit/-/raw/50e22ece81358c673c8d33b79185d5563bdc1d39/templates/gitlab-ci-pre-commit.yml # 1.8.0
+  - remote: https://gitlab.com/to-be-continuous/pre-commit/-/raw/6e510fb683c26b6ffd8d089e34e08b2f95a901ff/templates/gitlab-ci-pre-commit.yml # 1.8.1
     inputs:
       pre-commit-file: .pre-commit-config.yaml
 
@@ -21,7 +21,7 @@ include:
 
   # SonarQube template
   # https://gitlab.com/to-be-continuous/sonar
-  - remote: https://gitlab.com/to-be-continuous/sonar/-/raw/6c935b3d0368ca8c8603017f3fbc5303eb117829/templates/gitlab-ci-sonar.yml # 5.3.0
+  - remote: https://gitlab.com/to-be-continuous/sonar/-/raw/681d374c3962dd28be59b30d6af24d44e3ad943a/templates/gitlab-ci-sonar.yml # 5.3.1
     inputs:
       base-args: |
         -Dsonar.properties=sonar.properties
