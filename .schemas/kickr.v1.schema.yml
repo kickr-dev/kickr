@@ -14,7 +14,7 @@ required: [maintainers, version]
 properties:
   version:
     type: integer
-    description: Kickr schema version
+    description: Kickr schema version.
     const: 1
 
   description:
