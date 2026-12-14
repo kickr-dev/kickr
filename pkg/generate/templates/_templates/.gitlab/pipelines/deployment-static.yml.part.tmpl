@@ -127,13 +127,12 @@ netlify-deploy-production{{ if $netlify_multiple_modules }}-{{ .Slug }}{{ end }}
     url: $CI_PAGES_URL
   variables:
     GIT_STRATEGY: none
-    PAGES_PROJECT_DIR: .
+  script:
+    - echo "publishing $PAGES_PROJECT_DIR/$BUILD_DIR to GitLab Pages"
   pages:
     publish: $PAGES_PROJECT_DIR/$BUILD_DIR
   artifacts:
     name: "$CI_JOB_NAME artifacts from $CI_PROJECT_NAME on $CI_COMMIT_REF_SLUG"
-    paths:
-      - $PAGES_PROJECT_DIR/$BUILD_DIR
     expire_in: 1 day
 {{- end }}
 
@@ -141,15 +140,11 @@ netlify-deploy-production{{ if $netlify_multiple_modules }}-{{ .Slug }}{{ end }}
 
 pages{{ if $pages_multiple_modules }}-{{ .Slug }}{{ end }}:
   extends: .pages
-{{- if or $pages_multiple_modules (ne .Dir ".") }}
   variables:
 {{- if $pages_multiple_modules }}
     PAGES_ENVIRONMENT_NAMESPACE: /{{ .Slug }}
 {{- end }}
-{{- if ne .Dir "." }}
     PAGES_PROJECT_DIR: {{ .Dir }}
-{{- end }}
-{{- end }}
   dependencies:
 {{- if hasKey .Languages "node" }}
     - {{ if not $node_multiple_modules }}node-build{{ else }}"node-build: [{{ .Dir }}]"{{ end }}
