@@ -68,7 +68,7 @@ repos:
 {{- if and (gt (len $go_modules) 0) (or (and (not .Config.GitHub) (not .Config.GitLab)) (has "golangci-lint" .Config.PreCommit)) }}
   - repo: https://github.com/golangci/golangci-lint
     # renovate: datasource=github-tags packageName=golangci/golangci-lint depName=golangci-lint
-    rev: v2.15.0
+    rev: v2.16.0
     hooks:
       - id: golangci-lint
 {{- end }}
@@ -91,7 +91,7 @@ repos:
 {{- if eq $teraform_cmd "terraform" }}
   - repo: https://github.com/antonbabenko/pre-commit-terraform
     # renovate: datasource=github-tags packageName=antonbabenko/pre-commit-terraform depName=pre-commit-terraform
-    rev: v1.109.6
+    rev: v1.110.0
     hooks:
       - id: {{ $teraform_cmd }}_fmt
       - id: {{ $teraform_cmd }}_validate
