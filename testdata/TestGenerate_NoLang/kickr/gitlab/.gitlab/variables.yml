@@ -17,7 +17,7 @@ variables:
   ####################################
 
   SEMREL_IMAGE: docker.io/library/node:26.14.0-alpine3.23@sha256:b8c56f4bf34a261b6f580d6b0bc56cee3bd0271208a8457935d47d5778b411cc
-  KICKR_IMAGE: ghcr.io/jdx/mise:2026.12.6@sha256:69dd5e24afd791466468353c293028f47ec9e6cf198f27924285c539db8d01ee
+  KICKR_IMAGE: ghcr.io/jdx/mise:2026.12.11@sha256:53d2c010d0adade3ffe053b1260c06e2718b151a8a36aacf3c1c85d46210d515
 
 .test-policy:
   # see https://gitlab.com/to-be-continuous/golang/-/blob/main/templates/gitlab-ci-golang.yml?ref_type=heads#L196

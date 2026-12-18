@@ -19,7 +19,7 @@ variables:
   SEMREL_IMAGE: docker.io/library/node:26.14.0-alpine3.23@sha256:b8c56f4bf34a261b6f580d6b0bc56cee3bd0271208a8457935d47d5778b411cc
 
   NODE_IMAGE: docker.io/library/node:26.14.0-alpine3.23@sha256:b8c56f4bf34a261b6f580d6b0bc56cee3bd0271208a8457935d47d5778b411cc
-  NODE_SEMGREP_IMAGE: docker.io/semgrep/semgrep:1.188.0@sha256:6b9720fe4840fd9469f9189ce61a8cfa5ff6200c786e7ef5a822c3ec58f880c8
+  NODE_SEMGREP_IMAGE: docker.io/semgrep/semgrep:1.189.0@sha256:2408c330d17e5454690bb878ecbe48161ca20dca131c763128f0dc4b01e27d40
 
 .test-policy:
   # see https://gitlab.com/to-be-continuous/golang/-/blob/main/templates/gitlab-ci-golang.yml?ref_type=heads#L196
